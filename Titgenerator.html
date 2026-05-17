@@ -1,0 +1,292 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор титульного листа 1в1 (СТАНКИН)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            padding: 30px;
+            background: #eef2f5;
+            color: #333;
+        }
+
+        .constructor {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+            .form-group.full {
+                grid-column: span 2;
+            }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cdd3d8;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+            input:focus {
+                border-color: #3b82f6;
+                outline: none;
+            }
+
+        .btn-gen {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+            .btn-gen:hover {
+                background: #2563eb;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="constructor">
+        <h2>Настройки титульного листа</h2>
+
+        <div class="grid-2">
+            <div class="form-group full">
+                <label>Институт:</label>
+                <input type="text" id="inst" value="Институт цифровых интеллектуальных систем">
+            </div>
+            <div class="form-group full">
+                <label>Кафедра:</label>
+                <input type="text" id="dept" value="компьютерных систем управления">
+            </div>
+            <div class="form-group full">
+                <label>Дисциплина:</label>
+                <input type="text" id="disc" value="Основы системного программного обеспечения">
+            </div>
+            <div class="form-group">
+                <label>№ Лабораторной:</label>
+                <input type="text" id="num" value="1">
+            </div>
+            <div class="form-group">
+                <label>Группа:</label>
+                <input type="text" id="group" value="АДБ-23-08">
+            </div>
+            <div class="form-group">
+                <label>ФИО студента:</label>
+                <input type="text" id="student" value="Половинкин И.А.">
+            </div>
+            <div class="form-group">
+                <label>Должность преподавателя:</label>
+                <input type="text" id="teach_title" value="к.т.н., доцент">
+            </div>
+            <div class="form-group">
+                <label>ФИО преподавателя:</label>
+                <input type="text" id="teacher" value="Ковалев И.А.">
+            </div>
+            <div class="form-group full">
+                <label>Год сдачи:</label>
+                <input type="text" id="year" value="2026">
+            </div>
+        </div>
+
+        <button class="btn-gen" onclick="generate()">Создать</button>
+    </div>
+
+    <script>
+        function generate() {
+            const data = {
+                inst: document.getElementById('inst').value,
+                dept: document.getElementById('dept').value,
+                disc: document.getElementById('disc').value,
+                num: document.getElementById('num').value,
+                group: document.getElementById('group').value,
+                student: document.getElementById('student').value,
+                teach_title: document.getElementById('teach_title').value,
+                teacher: document.getElementById('teacher').value,
+                year: document.getElementById('year').value
+            };
+
+            const html = `
+                <!DOCTYPE html>
+                <html lang="ru">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Титульный лист - Лабораторная ${data.num}</title>
+                    <style>
+                        /* Настройки страницы для идеальной печати A4 без лишних полей браузера */
+                        @page { size: A4; margin: 0; }
+                        body {
+                            font-family: 'Times New Roman', Times, serif;
+                            margin: 0;
+                            padding: 0;
+                            background: #525659;
+                            color: #000;
+                        }
+                        /* Эмуляция листа А4 */
+                        .page {
+                            width: 210mm;
+                            min-height: 297mm;
+                            padding: 20mm 15mm 20mm 30mm; /* ГОСТ: Верх/Низ 20, Прав 15, Лев 30 */
+                            margin: 10mm auto;
+                            background: #fff;
+                            box-sizing: border-box;
+                            position: relative;
+                            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+                        }
+                        @media print {
+                            body { background: #fff; }
+                            .page { margin: 0; box-shadow: none; }
+                        }
+
+                        /* Шапка с логотипом */
+                        .header { text-align: center; line-height: 1.1; margin-bottom: 25mm; }
+                        .header img { width: 220px; margin-bottom: 10px; }
+                        .header .ministry { font-size: 12pt; margin-bottom: 5px; }
+                        .header .uni-text { font-size: 12pt; }
+
+                        /* Институт и Кафедра */
+                        .structure { text-align: center; font-size: 14pt; margin-bottom: 30mm; line-height: 1.3; }
+
+                        /* Название дисциплины и работы */
+                        .title-block { text-align: center; font-size: 14pt; margin-bottom: 40mm; line-height: 1.5; }
+
+                        /* Блок подписей (Таблица для идеального выравнивания) */
+                        .signatures { width: 100%; border-collapse: collapse; font-size: 14pt; }
+                        .signatures td { padding: 5px 0; vertical-align: bottom; }
+                        .col-role { width: 18%; }
+                        .col-title { width: 32%; }
+                        .col-lines { width: 30%; text-align: center; }
+                        .col-name { width: 20%; text-align: right; }
+
+                        /* Линии для даты и подписи */
+                        .line-group { display: flex; justify-content: space-between; padding: 0 10px; }
+                        .line-item { width: 45%; text-align: center; }
+                        .line-border { border-bottom: 1px solid #000; height: 1.2em; width: 100%; }
+                        .line-subtext { font-size: 10pt; display: block; margin-top: 2px; }
+
+                        /* Футер */
+                        .footer { position: absolute; bottom: 20mm; left: 0; right: 0; text-align: center; font-size: 14pt; }
+                    </style>
+                </head>
+                <body>
+                    <div class="page">
+
+                        <div class="header">
+                            <img src="https://stankin.ru/local/templates/stankin/img/logo.svg" alt="СТАНКИН">
+                            <div class="ministry">МИНОБРНАУКИ РОССИИ</div>
+                            <div class="uni-text">
+                                федеральное государственное автономное образовательное учреждение<br>
+                                высшего образования<br>
+                                «Московский государственный технологический университет «СТАНКИН»<br>
+                                (ФГАОУ ВО «МГТУ «СТАНКИН»)
+                            </div>
+                        </div>
+
+                        <div class="structure">
+                            ${data.inst}<br>
+                            Кафедра<br>
+                            ${data.dept}
+                        </div>
+
+                        <div class="title-block">
+                            Дисциплина «${data.disc}»<br>
+                            Отчет по лабораторной работе №_${data.num}_
+                        </div>
+
+                        <table class="signatures">
+                            <tr>
+                                <td class="col-role">Выполнил</td>
+                                <td class="col-title">студент гр. ${data.group}:</td>
+                                <td class="col-lines">
+                                    <div class="line-group">
+                                        <div class="line-item">
+                                            <div class="line-border"></div>
+                                            <span class="line-subtext">(дата)</span>
+                                        </div>
+                                        <div class="line-item">
+                                            <div class="line-border"></div>
+                                            <span class="line-subtext">(подпись)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="col-name">${data.student}</td>
+                            </tr>
+                            <tr><td colspan="4" style="height: 15px;"></td></tr> <tr>
+                                <td class="col-role">Проверил</td>
+                                <td class="col-title">${data.teach_title}</td>
+                                <td class="col-lines">
+                                    <div class="line-group">
+                                        <div class="line-item">
+                                            <div class="line-border"></div>
+                                            <span class="line-subtext">(дата)</span>
+                                        </div>
+                                        <div class="line-item">
+                                            <div class="line-border"></div>
+                                            <span class="line-subtext">(подпись)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="col-name">${data.teacher}</td>
+                            </tr>
+                        </table>
+
+                        <div class="footer">
+                            Москва &nbsp; &nbsp; &nbsp; &nbsp; ${data.year} г.
+                        </div>
+
+                    </div>
+
+                    <script>
+                        window.onload = function() { setTimeout(() => window.print(), 500); };
+                    <\/script>
+                </body>
+                </html>
+            `;
+
+            const newWin = window.open();
+            newWin.document.write(html);
+            newWin.document.close();
+        }
+    </script>
+
+</body>
+</html>

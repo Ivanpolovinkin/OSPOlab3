@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме - Половинкин Иван</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --bg: #f9f9f9;
+            --text: #333;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+            transition: background-color 0.4s;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+            .btn:hover {
+                background-color: #2980b9;
+            }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+
+        section, .panel {
+            background: white;
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border-left: 5px solid var(--accent);
+        }
+
+        .panel {
+            background: #eaf2f8;
+            border: 1px dashed var(--accent);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-item {
+            background: #f0f3f4;
+            padding: 0.8rem;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><span id="surname-field">Половинкин</span> Иван Алексеевич</h1>
+        <p>Студент 3 курса | Автоматизация технологических процессов и производств</p>
+        <div>
+            <a href="#contact" class="btn">Связаться</a>
+            <button class="btn" onclick="alert('Файл резюме пока не загружен.')">Скачать PDF</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="panel">
+            <h3>Управление страницей</h3>
+            <div class="form-group">
+                <input type="text" id="surname-input" placeholder="Введите новую фамилию">
+            </div>
+            <button class="btn" onclick="updateSurname()">Сменить фамилию</button>
+            <button class="btn" onclick="changeBg()">Случайный фон</button>
+        </div>
+
+        <section>
+            <h2>Обо мне</h2>
+            <p>Специализируюсь на проектировании автоматизированных систем, разработке ПО для промышленного оборудования и моделировании процессов.</p>
+        </section>
+
+        <section>
+            <h2>Образование</h2>
+            <p><strong>Группа:</strong> АДБ-23-08</p>
+            <p><strong>Курс:</strong> 3 курс обучения</p>
+            <p><strong>Направление:</strong> Автоматизация технологических процессов и производств</p>
+        </section>
+
+        <section>
+            <h2>Ключевые навыки</h2>
+            <div class="skills-grid">
+                <div class="skill-item">C++ / C#</div>
+                <div class="skill-item">T-Flex CAD / КОМПАС-3D</div>
+                <div class="skill-item">Visual Studio / Qt</div>
+                <div class="skill-item">Sinumerik / ЧПУ</div>
+                <div class="skill-item">Git & VCS</div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Форма связи</h2>
+            <form id="feedback-form" onsubmit="handleForm(event)">
+                <div class="form-group"><label>Имя:</label><input type="text" id="form-name" required></div>
+                <div class="form-group"><label>Email:</label><input type="email" id="form-email" required></div>
+                <div class="form-group"><label>Сообщение:</label><textarea id="form-msg" rows="3" required></textarea></div>
+                <button type="submit" class="btn">Отправить</button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        function updateSurname() {
+            const val = document.getElementById('surname-input').value;
+            if (val.trim()) document.getElementById('surname-field').innerText = val;
+        }
+        function changeBg() {
+            document.body.style.backgroundColor = "#" + Math.floor(Math.random() * 16777215).toString(16);
+        }
+        function handleForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('form-name').value;
+            if (name.trim().length < 2) return alert("Укажите корректное имя.");
+            alert("Успешно отправлено, " + name + "!");
+            document.getElementById('feedback-form').reset();
+        }
+    </script>
+</body>
+</html>
